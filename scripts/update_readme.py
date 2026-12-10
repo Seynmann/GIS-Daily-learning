@@ -23,6 +23,10 @@ for path in sorted((ROOT / "notes").glob("*.md")):
     date = meta.get("date") or path.name[:10]
     if isinstance(date, (dt.date, dt.datetime)):
         date = date.strftime("%Y-%m-%d")
+    try:
+        dt.date.fromisoformat(str(date)[:10])
+    except ValueError:
+        continue  # not a dated note (e.g. a scratch file)
     title = meta.get("title") or path.stem
     domain = str(meta.get("domain") or "").upper()
     url = f"{SITE}/notes/{quote(path.stem)}/"
