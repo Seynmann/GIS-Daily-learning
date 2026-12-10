@@ -1,0 +1,79 @@
+site_name: GIS Daily Learning
+site_description: 每天一个 GIS / RS / CS 知识点 —— 前沿为主，经典打底
+site_url: https://seynmann.github.io/GIS-Daily-learning/
+repo_url: https://github.com/Seynmann/GIS-Daily-learning
+repo_name: Seynmann/GIS-Daily-learning
+docs_dir: docs
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.tabs
+    - navigation.top
+    - navigation.instant
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - toc.follow
+  palette:
+    # 首次访问跟随系统偏好
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: 切换到浅色模式
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: 跟随系统
+  icon:
+    logo: material/earth
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+  - tags
+  - gen-files:
+      scripts:
+        - scripts/gen_pages.py
+
+nav:
+  - 首页: index.md
+  - 知识树: tree.md
+  - 时间线: timeline.md
+  - 标签: tags.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+extra_css:
+  - stylesheets/extra.css

@@ -1,0 +1,11 @@
+# 知识树注册表 —— 由每日任务维护，也可以手动编辑。
+#
+# 字段说明：
+#   id          专题唯一标识（英文短横线），笔记 frontmatter 的 series 字段与之对应
+#   title       专题中文名
+#   domain      GIS | RS | CS
+#   status      active（进行中） | done（已完结）
+#   description 一句话说明这个专题要讲清楚什么
+#   planned     计划中的篇目标题（已写的会在知识树里自动显示为链接）
+#   notes       已发布笔记文件名，按顺序
+series: []
