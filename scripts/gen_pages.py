@@ -37,6 +37,16 @@ def split_front_matter(text: str) -> tuple[dict, str]:
     return {}, text
 
 
+def parse_date(value) -> str | None:
+    """Return the value as 'YYYY-MM-DD', or None if it is not a valid date."""
+    if isinstance(value, (dt.date, dt.datetime)):
+        return value.strftime("%Y-%m-%d")
+    try:
+        return dt.date.fromisoformat(str(value).strip()[:10]).strftime("%Y-%m-%d")
+    except ValueError:
+        return None
+
+
 def badge(domain: str) -> str:
     return f'<span class="domain domain-{domain}">{domain}</span>'
 
@@ -45,10 +55,15 @@ def load_notes() -> list[dict]:
     notes = []
     for path in sorted(NOTES_DIR.glob("*.md")):
         text = path.read_text(encoding="utf-8")
-        meta, _ = split_front_matter(text)
-        date = meta.get("date") or path.name[:10]
-        if isinstance(date, (dt.date, dt.datetime)):
-            date = date.strftime("%Y-%m-%d")
+        try:
+            meta, _ = split_front_matter(text)
+        except yaml.YAMLError as e:
+            print(f"[gen_pages] skip {path.name}: bad front matter ({e})")
+            continue
+        date = parse_date(meta.get("date")) or parse_date(path.name[:10])
+        if not date:
+            print(f"[gen_pages] skip {path.name}: no valid date (YYYY-MM-DD)")
+            continue
         notes.append(
             {
                 "file": path.name,
