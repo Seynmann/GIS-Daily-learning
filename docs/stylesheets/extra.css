@@ -1,0 +1,54 @@
+/* 今日卡片 */
+.today-card {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: 4px solid var(--md-primary-fg-color);
+  border-radius: 6px;
+  padding: 0.8rem 1.2rem;
+  margin: 1rem 0 1.5rem;
+  background: var(--md-code-bg-color);
+}
+.today-card .meta {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.75rem;
+}
+.today-card h3 { margin: 0.2rem 0 0.4rem; }
+
+/* 领域徽章 */
+.domain {
+  display: inline-block;
+  padding: 0 0.45em;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #fff;
+  vertical-align: middle;
+}
+.domain-GIS { background: #00897b; }
+.domain-RS  { background: #3f51b5; }
+.domain-CS  { background: #8e24aa; }
+
+/* 知识树 */
+.tree-planned { color: var(--md-default-fg-color--lighter); }
+.tree-progress {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.75rem;
+  margin-left: 0.4rem;
+}
+
+/* 专题导航 */
+.series-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  font-size: 0.8rem;
+}
+.series-nav p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  margin: 0;
+}
