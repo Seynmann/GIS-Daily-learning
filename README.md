@@ -1,6 +1,6 @@
 # GIS-Daily-learning
 
-每天一个 **GIS / 遥感（RS）/ 计算机（CS）** 知识点 —— 前沿为主，经典打底。
+每天一个 **GIS / 遥感（RS）/ 计算机（CS）** 前沿知识点。
 
 📖 网站：<https://seynmann.github.io/GIS-Daily-learning/>（支持明暗模式、知识树、全文搜索）
 
